@@ -46,13 +46,3 @@ final mantenimientosMock = [
   Mantenimiento(id: 4, equipo: equiposMock[0], tipo: TipoMantenimiento.preventivo, descripcion: 'Cambio de filtros y revisión de presión.', estado: EstadoMantenimiento.cerrado, costo: 120, fechaInicio: DateTime(2026, 10, 20), fechaCierre: DateTime(2026, 10, 21)),
   Mantenimiento(id: 5, equipo: equiposMock[2], tipo: TipoMantenimiento.preventivo, descripcion: 'Inspección de sellos y cambio de aceite.', estado: EstadoMantenimiento.cerrado, costo: 90, fechaInicio: DateTime(2026, 10, 10), fechaCierre: DateTime(2026, 10, 10)),
 ];
-
-Equipo? equipoPorId(int? id) {
-  for (final e in equiposMock) {
-    if (e.id == id) return e;
-  }
-  return null;
-}
-
-List<Mantenimiento> mantenimientosDe(int equipoId) =>
-    mantenimientosMock.where((m) => m.equipo.id == equipoId).toList();

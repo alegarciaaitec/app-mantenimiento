@@ -1,5 +1,6 @@
 import 'package:app_mantenimiento/core/router/app_router.dart';
 import 'package:app_mantenimiento/core/theme/app_theme.dart';
+import 'package:app_mantenimiento/state/app_providers.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,12 +16,14 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Mantenimiento',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      routerConfig: _router,
+    return AppProviders(
+      child: MaterialApp.router(
+        title: 'Mantenimiento',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        routerConfig: _router,
+      ),
     );
   }
 }

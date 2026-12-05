@@ -1,5 +1,7 @@
+import 'package:app_mantenimiento/state/equipos_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/theme/spacing.dart';
 import '../../data/mock/mock_data.dart';
@@ -10,27 +12,13 @@ import '../organisms/equipo_card.dart';
 import '../organisms/estado_view.dart';
 import '../templates/lista_template.dart';
 
-class EquiposPage extends StatefulWidget {
+class EquiposPage extends StatelessWidget {
   const EquiposPage({super.key});
 
   @override
-  State<EquiposPage> createState() => _EquiposPageState();
-}
-
-class _EquiposPageState extends State<EquiposPage> {
-  String _query = '';
-  EstadoEquipo? _estado; // null = Todos
-
-  @override
   Widget build(BuildContext context) {
-    final q = _query.trim().toLowerCase();
-    final equipos = equiposMock.where((e) {
-      final coincideEstado = _estado == null || e.estado == _estado;
-      final coincideTexto = q.isEmpty ||
-          e.nombre.toLowerCase().contains(q) ||
-          e.codigo.toLowerCase().contains(q);
-      return coincideEstado && coincideTexto;
-    }).toList();
+    final equipos = context.watch<EquiposProvider>();
+    final lista = equipos.filtrados;
 
     return ListaTemplate(
       title: 'Equipos',
@@ -66,9 +54,7 @@ class _EquiposPageState extends State<EquiposPage> {
               message: 'Ningún equipo coincide con la búsqueda o el filtro.',
             )
           : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(
-                Spacing.lg, 0, Spacing.lg, 88,
-              ),
+              padding: const EdgeInsets.fromLTRB(Spacing.lg, 0, Spacing.lg, 88),
               itemCount: equipos.length,
               separatorBuilder: (_, _) => const SizedBox(height: Spacing.sm),
               itemBuilder: (context, i) => EquipoCard(

@@ -1,5 +1,5 @@
-// Datos falsos para el prototipo (clases 1 a 3). En la clase 4 los
-// reemplaza un repositorio con Provider y en la 5 la API real vía Dio.
+// Datos falsos que sirven los repositorios simulados (clase 4).
+// En la clase 5 los reemplaza la API real vía Dio.
 import '../models/categoria.dart';
 import '../models/enums.dart';
 import '../models/equipo.dart';

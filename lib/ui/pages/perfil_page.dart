@@ -1,7 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/theme/spacing.dart';
+import '../../data/mock/demo_settings.dart';
+import '../../state/categorias_provider.dart';
+import '../../state/equipos_provider.dart';
+import '../../state/mantenimientos_provider.dart';
 import '../atoms/app_button.dart';
 import '../atoms/status_badge.dart';
 import '../organisms/confirm_dialog.dart';
@@ -17,7 +22,17 @@ class PerfilPage extends StatelessWidget {
       message: 'Tendrás que iniciar sesión de nuevo para continuar.',
       confirmLabel: 'Cerrar sesión',
     );
-    if (ok && context.mounted) context.go('/login');
+    if (!ok || !context.mounted) return;
+    // El campo de búsqueda se recrea vacío al volver a entrar.
+    context.read<EquiposProvider>().buscar('');
+    context.go('/login');
+  }
+
+  void _simularError(BuildContext context, bool valor) {
+    context.read<DemoSettings>().simuladorError = valor;
+    context.read<EquiposProvider>().cargar();
+    context.read<CategoriasProvider>().cargar();
+    context.read<MantenimientosProvider>().cargar();
   }
 
   @override
@@ -56,6 +71,18 @@ class PerfilPage extends StatelessWidget {
               subtitle: const Text('Todos los componentes de la app'),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/galeria'),
+            ),
+          ),
+          const SizedBox(height: Spacing.sm),
+          Card.filled(
+            margin: EdgeInsets.zero,
+            color: cs.surfaceContainerLow,
+            child: SwitchListTile(
+              secondary: const Icon(Icons.cloud_off_outlined),
+              title: const Text('Simular error de red'),
+              subtitle: const Text('Recarga los datos y hace fallar la carga'),
+              value: context.watch<DemoSettings>().simuladorError,
+              onChanged: (v) => _simularError(context, v),
             ),
           ),
           const SizedBox(height: Spacing.xl),

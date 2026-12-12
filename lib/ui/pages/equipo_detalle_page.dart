@@ -1,13 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/theme/spacing.dart';
-import '../../data/mock/mock_data.dart';
+import '../../state/carga_notifier.dart';
+import '../../state/equipos_provider.dart';
+import '../../state/mantenimientos_provider.dart';
 import '../atoms/app_button.dart';
 import '../atoms/status_badge.dart';
 import '../molecules/app_snack_bar.dart';
+import '../organisms/carga_view.dart';
 import '../organisms/estado_view.dart';
 import '../organisms/mantenimiento_card.dart';
+import '../organisms/skeleton_card.dart';
 
 class EquipoDetallePage extends StatelessWidget {
   const EquipoDetallePage({super.key, required this.id});
@@ -16,20 +21,27 @@ class EquipoDetallePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final equipo = equipoPorId(id);
-    if (equipo == null) {
+    final equipos = context.watch<EquiposProvider>();
+    final mantenimientos = context.watch<MantenimientosProvider>();
+    final equipo = equipos.porId(id);
+    if (equipos.estadoCarga != EstadoCarga.datos || equipo == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Detalle del equipo')),
-        body: const EstadoView.error(
-          title: 'Equipo no encontrado',
-          message: 'Puede que haya sido eliminado.',
-          actionLabel: null,
+        body: CargaView(
+          estado: equipos.estadoCarga,
+          error: equipos.error,
+          onReintentar: equipos.cargar,
+          datos: () => const EstadoView.error(
+            title: 'Equipo no encontrado',
+            message: 'Puede que haya sido eliminado.',
+            actionLabel: null,
+          ),
         ),
       );
     }
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final mantenimientos = mantenimientosDe(equipo.id);
+    final delEquipo = mantenimientos.delEquipo(equipo.id);
 
     Widget dato(String etiqueta, String? valor) => Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,7 +96,14 @@ class EquipoDetallePage extends StatelessWidget {
           const SizedBox(height: Spacing.xl),
           Text('Mantenimientos', style: theme.textTheme.titleLarge),
           const SizedBox(height: Spacing.md),
-          if (mantenimientos.isEmpty)
+          if (mantenimientos.estadoCarga == EstadoCarga.cargando)
+            const SkeletonCard()
+          else if (mantenimientos.estadoCarga == EstadoCarga.error)
+            EstadoView.error(
+              message: mantenimientos.error!,
+              onAction: mantenimientos.cargar,
+            )
+          else if (delEquipo.isEmpty)
             Text(
               'Este equipo aún no tiene mantenimientos.',
               style: theme.textTheme.bodyMedium
@@ -94,7 +113,7 @@ class EquipoDetallePage extends StatelessWidget {
             Column(
               spacing: Spacing.sm,
               children: [
-                for (final m in mantenimientos) MantenimientoCard(mantenimiento: m),
+                for (final m in delEquipo) MantenimientoCard(mantenimiento: m),
               ],
             ),
           const SizedBox(height: Spacing.xl),

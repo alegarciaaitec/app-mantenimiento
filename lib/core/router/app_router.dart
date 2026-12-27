@@ -1,16 +1,8 @@
-import 'package:app_mantenimiento/ui/pages/categoria_form_page.dart';
+import 'package:app_mantenimiento/ui/pages/pages.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../ui/pages/categorias_page.dart';
-import '../../ui/pages/equipo_detalle_page.dart';
-import '../../ui/pages/equipo_form_page.dart';
-import '../../ui/pages/equipos_page.dart';
-import '../../ui/pages/galeria_page.dart';
-import '../../ui/pages/login_page.dart';
-import '../../ui/pages/mantenimientos_page.dart';
-import '../../ui/pages/perfil_page.dart';
-import '../../ui/templates/app_shell.dart';
+import 'package:app_mantenimiento/ui/templates/templates.dart';
 
 /// Rutas de la app. Las pantallas de detalle y formulario usan el navegador
 /// raíz (`parentNavigatorKey`) para tapar la barra de navegación inferior.

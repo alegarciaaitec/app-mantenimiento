@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/spacing.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
 
 /// Plantilla de pantalla de lista: barra superior, zona de búsqueda o
 /// filtros opcional arriba y el contenido debajo.

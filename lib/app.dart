@@ -1,6 +1,6 @@
-import 'package:app_mantenimiento/core/router/app_router.dart';
-import 'package:app_mantenimiento/core/theme/app_theme.dart';
-import 'package:app_mantenimiento/state/app_providers.dart';
+import 'package:app_mantenimiento/core/router/router.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/state/state.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 

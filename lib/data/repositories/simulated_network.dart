@@ -1,5 +1,5 @@
-import 'package:app_mantenimiento/core/errors/app_exception.dart';
-import 'package:app_mantenimiento/data/mock/demo_settings.dart';
+import 'package:app_mantenimiento/core/errors/errors.dart';
+import 'package:app_mantenimiento/data/mock/mock.dart';
 
 Future<T> simularRed<T>(
   DemoSettings demo,

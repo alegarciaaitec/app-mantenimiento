@@ -1,5 +1,5 @@
-import 'package:app_mantenimiento/data/models/categoria.dart';
-import 'package:app_mantenimiento/data/repositories/categorias_repository.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/data/repositories/repositories.dart';
 import 'package:app_mantenimiento/state/carga_notifier.dart';
 
 class CategoriasProvider extends CargaNotifier<Categoria> {

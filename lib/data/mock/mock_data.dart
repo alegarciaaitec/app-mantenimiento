@@ -1,9 +1,6 @@
 // Datos falsos que sirven los repositorios simulados (clase 4).
 // En la clase 5 los reemplaza la API real vía Dio.
-import '../models/categoria.dart';
-import '../models/enums.dart';
-import '../models/equipo.dart';
-import '../models/mantenimiento.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
 
 const _neumatica = Categoria(
   id: 1,
@@ -37,6 +34,10 @@ const equiposMock = [
   Equipo(id: 6, codigo: 'EQ-0006', nombre: 'Tablero de distribución', marca: 'Siemens', ubicacion: 'Planta 2', estado: EstadoEquipo.operativo, categoria: _electrica),
   Equipo(id: 7, codigo: 'EQ-0007', nombre: 'Bomba hidráulica', marca: 'Parker', ubicacion: 'Planta 1', estado: EstadoEquipo.operativo, categoria: _hidraulica),
   Equipo(id: 8, codigo: 'EQ-0008', nombre: 'Chiller', marca: 'Trane', ubicacion: 'Azotea', estado: EstadoEquipo.enMantenimiento, categoria: _climatizacion),
+  Equipo(id: 9, codigo: 'EQ-0009', nombre: 'Soldadora inverter', marca: 'Lincoln Electric', ubicacion: 'Taller', estado: EstadoEquipo.operativo, categoria: _electrica),
+  Equipo(id: 10, codigo: 'EQ-0010', nombre: 'Montacargas', marca: 'Toyota', ubicacion: 'Bodega norte', estado: EstadoEquipo.operativo, categoria: _hidraulica),
+  Equipo(id: 11, codigo: 'EQ-0011', nombre: 'Compresor portátil', marca: 'Atlas Copco', ubicacion: 'Planta 2', estado: EstadoEquipo.operativo, categoria: _neumatica),
+  Equipo(id: 12, codigo: 'EQ-0012', nombre: 'Extractor de aire', marca: 'Soler & Palau', ubicacion: 'Azotea', estado: EstadoEquipo.operativo, categoria: _climatizacion),
 ];
 
 final mantenimientosMock = [

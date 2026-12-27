@@ -8,6 +8,8 @@ enum EstadoEquipo {
   const EstadoEquipo(this.api, this.label);
   final String api;
   final String label;
+
+  static EstadoEquipo desdeApi(String valor) => values.firstWhere((e) => e.api == valor);
 }
 
 enum TipoMantenimiento {

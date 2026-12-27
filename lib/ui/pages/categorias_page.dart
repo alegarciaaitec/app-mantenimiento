@@ -1,16 +1,14 @@
-import 'package:app_mantenimiento/core/errors/app_exception.dart';
-import 'package:app_mantenimiento/data/models/categoria.dart';
-import 'package:app_mantenimiento/ui/molecules/app_snack_bar.dart';
-import 'package:app_mantenimiento/ui/organisms/confirm_dialog.dart';
-import 'package:app_mantenimiento/ui/organisms/estado_view.dart';
+import 'package:app_mantenimiento/core/errors/errors.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/ui/molecules/molecules.dart';
+import 'package:app_mantenimiento/ui/organisms/organisms.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../state/categorias_provider.dart';
-import '../organisms/carga_view.dart';
-import '../templates/lista_template.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/state/state.dart';
+import 'package:app_mantenimiento/ui/templates/templates.dart';
 
 class CategoriasPage extends StatelessWidget {
   const CategoriasPage({super.key});

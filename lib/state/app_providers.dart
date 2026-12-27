@@ -1,9 +1,6 @@
-import 'package:app_mantenimiento/core/network/api_client.dart';
-import 'package:app_mantenimiento/core/network/api_config.dart';
-import 'package:app_mantenimiento/data/mock/demo_settings.dart';
-import 'package:app_mantenimiento/data/repositories/categorias_repository.dart';
-import 'package:app_mantenimiento/data/repositories/equipos_repository.dart';
-import 'package:app_mantenimiento/data/repositories/mantenimientos_repository.dart';
+import 'package:app_mantenimiento/core/network/network.dart';
+import 'package:app_mantenimiento/data/mock/mock.dart';
+import 'package:app_mantenimiento/data/repositories/repositories.dart';
 import 'package:app_mantenimiento/state/categorias_provider.dart';
 import 'package:app_mantenimiento/state/equipos_provider.dart';
 import 'package:app_mantenimiento/state/mantenimientos_provider.dart';
@@ -22,7 +19,9 @@ class AppProviders extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => DemoSettings()),
         Provider<Dio>(create: (_) => crearDio(), dispose: (_, d) => d.close(),),
         Provider<EquiposRepository>(
-          create: (c) => MockEquiposRepository(c.read<DemoSettings>()),
+          create: (c) => ApiConfig.usarApi ?
+                         ApiEquiposRepository(c.read<Dio>()) :
+                         MockEquiposRepository(c.read<DemoSettings>()),
         ),
         Provider<MantenimientosRepository>(
           create: (c) => MockMantenimientosRepository(c.read<DemoSettings>()),

@@ -1,0 +1,9 @@
+export 'categoria_form_page.dart';
+export 'categorias_page.dart';
+export 'equipo_detalle_page.dart';
+export 'equipo_form_page.dart';
+export 'equipos_page.dart';
+export 'galeria_page.dart';
+export 'login_page.dart';
+export 'mantenimientos_page.dart';
+export 'perfil_page.dart';

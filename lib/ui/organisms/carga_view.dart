@@ -1,5 +1,5 @@
-import 'package:app_mantenimiento/core/theme/spacing.dart';
-import 'package:app_mantenimiento/state/carga_notifier.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/state/state.dart';
 import 'package:app_mantenimiento/ui/organisms/estado_view.dart';
 import 'package:app_mantenimiento/ui/organisms/skeleton_card.dart';
 import 'package:material_ui/material_ui.dart';

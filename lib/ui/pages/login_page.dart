@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/theme/spacing.dart';
-import '../atoms/app_button.dart';
-import '../atoms/app_text_field.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

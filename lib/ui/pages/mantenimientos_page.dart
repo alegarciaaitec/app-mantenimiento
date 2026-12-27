@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../data/models/enums.dart';
-import '../../state/mantenimientos_provider.dart';
-import '../organisms/carga_view.dart';
-import '../organisms/estado_view.dart';
-import '../organisms/mantenimiento_card.dart';
-import '../templates/lista_template.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/state/state.dart';
+import 'package:app_mantenimiento/ui/organisms/organisms.dart';
+import 'package:app_mantenimiento/ui/templates/templates.dart';
 
 class MantenimientosPage extends StatelessWidget {
   const MantenimientosPage({super.key});

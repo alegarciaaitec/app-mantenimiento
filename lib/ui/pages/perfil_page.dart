@@ -2,15 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../data/mock/demo_settings.dart';
-import '../../state/categorias_provider.dart';
-import '../../state/equipos_provider.dart';
-import '../../state/mantenimientos_provider.dart';
-import '../atoms/app_button.dart';
-import '../atoms/status_badge.dart';
-import '../organisms/confirm_dialog.dart';
-import '../templates/lista_template.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/data/mock/mock.dart';
+import 'package:app_mantenimiento/state/state.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
+import 'package:app_mantenimiento/ui/organisms/organisms.dart';
+import 'package:app_mantenimiento/ui/templates/templates.dart';
 
 class PerfilPage extends StatelessWidget {
   const PerfilPage({super.key});

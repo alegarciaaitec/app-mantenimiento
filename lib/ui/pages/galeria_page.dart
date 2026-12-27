@@ -1,19 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../data/mock/mock_data.dart';
-import '../../data/models/enums.dart';
-import '../atoms/app_button.dart';
-import '../atoms/app_text_field.dart';
-import '../atoms/status_badge.dart';
-import '../molecules/app_snack_bar.dart';
-import '../molecules/filter_chips_row.dart';
-import '../molecules/search_field.dart';
-import '../organisms/confirm_dialog.dart';
-import '../organisms/equipo_card.dart';
-import '../organisms/estado_view.dart';
-import '../organisms/mantenimiento_card.dart';
-import '../organisms/skeleton_card.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/data/mock/mock.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
+import 'package:app_mantenimiento/ui/molecules/molecules.dart';
+import 'package:app_mantenimiento/ui/organisms/organisms.dart';
 
 /// Catálogo vivo de componentes, en el orden de Atomic Design.
 /// Sirve para comparar la app con el archivo de Figma.

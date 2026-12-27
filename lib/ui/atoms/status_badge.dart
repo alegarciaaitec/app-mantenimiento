@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../data/models/enums.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
 
 enum BadgeTono { primario, secundario, terciario, error, neutro }
 

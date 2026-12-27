@@ -1,8 +1,7 @@
-import 'package:app_mantenimiento/core/network/api_errors.dart';
-import 'package:app_mantenimiento/core/errors/app_exception.dart';
-import 'package:app_mantenimiento/data/mock/demo_settings.dart';
-import 'package:app_mantenimiento/data/mock/mock_data.dart';
-import 'package:app_mantenimiento/data/models/categoria.dart';
+import 'package:app_mantenimiento/core/network/network.dart';
+import 'package:app_mantenimiento/core/errors/errors.dart';
+import 'package:app_mantenimiento/data/mock/mock.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
 import 'package:app_mantenimiento/data/repositories/simulated_network.dart';
 import 'package:dio/dio.dart';
 

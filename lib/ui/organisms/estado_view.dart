@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/spacing.dart';
-import '../atoms/app_button.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
 
 /// Organismo "Vista de estado": lista vacía o error, con acción opcional.
 class EstadoView extends StatelessWidget {

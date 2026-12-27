@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../core/utils/formatters.dart';
-import '../../data/models/mantenimiento.dart';
-import '../atoms/status_badge.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/core/utils/utils.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
 
 /// Organismo "Tarjeta de mantenimiento" de Figma.
 class MantenimientoCard extends StatelessWidget {

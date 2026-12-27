@@ -1,4 +1,4 @@
-import 'package:app_mantenimiento/core/errors/app_exception.dart';
+import 'package:app_mantenimiento/core/errors/errors.dart';
 import 'package:flutter/foundation.dart';
 
 enum EstadoCarga { cargando, datos, error }
@@ -16,23 +16,41 @@ abstract class CargaNotifier<T> extends ChangeNotifier {
   Future<List<T>> obtener();
 
   Future<void> cargar({bool silencioso = false}) async {
-    if (!silencioso) {
-      _estadoCarga = EstadoCarga.cargando;
-      _error = null;
-      notifyListeners();
-    }
-    try {
-      _items = await obtener();
-      _error = null;
-      _estadoCarga = EstadoCarga.datos;
-    } on AppException catch (e) {
-      _error = e.message;
-      _estadoCarga = EstadoCarga.error;
-    } catch (_) {
-      _error = 'Ocurrió un error inesperado.';
-      _estadoCarga = EstadoCarga.error;
-    }
+    if (!silencioso) mostrarCargando();
 
+    try {
+      mostrarDatos(await obtener());
+    } on AppException catch (e) {
+      mostrarError(e.message);
+    } catch (_) {
+      mostrarError('Ocurrió un error inesperado.');
+    }
+  }
+
+  @protected
+  void mostrarCargando() {
+    _estadoCarga = EstadoCarga.cargando;
+    _error = null;
+    notificar();
+  }
+
+  @protected
+  void mostrarDatos(List<T> items) {
+    _items = items;
+    _error = null;
+    _estadoCarga = EstadoCarga.datos;
+    notificar();
+  }
+
+  @protected
+  void mostrarError(String mensaje) {
+    _error = mensaje;
+    _estadoCarga = EstadoCarga.error;
+    notificar();
+  }
+
+  @protected
+  void notificar() {
     if (!_disposed) notifyListeners();
   }
 

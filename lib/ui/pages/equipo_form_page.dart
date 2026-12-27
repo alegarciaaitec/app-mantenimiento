@@ -1,83 +1,43 @@
+import 'package:app_mantenimiento/core/errors/errors.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../data/models/categoria.dart';
-import '../../data/models/equipo.dart';
-import '../../state/categorias_provider.dart';
-import '../../state/equipos_provider.dart';
-import '../atoms/app_button.dart';
-import '../atoms/app_text_field.dart';
-import '../molecules/app_snack_bar.dart';
-import '../organisms/carga_view.dart';
-import '../organisms/estado_view.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/state/state.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
+import 'package:app_mantenimiento/ui/molecules/molecules.dart';
+import 'package:app_mantenimiento/ui/organisms/organisms.dart';
 
 /// Crear (id == null) o editar un equipo. En el prototipo solo valida
 /// y muestra el mensaje; guardar de verdad llega con la API (clase 5).
-class EquipoFormPage extends StatelessWidget {
+class EquipoFormPage extends StatefulWidget {
   const EquipoFormPage({super.key, this.id});
 
   final int? id;
 
   @override
-  Widget build(BuildContext context) {
-    final equipos = context.watch<EquiposProvider>();
-    final categorias = context.watch<CategoriasProvider>();
-    final editando = id != null;
-
-    Widget formulario(Equipo? equipo) => CargaView(
-          estado: categorias.estadoCarga,
-          error: categorias.error,
-          onReintentar: categorias.cargar,
-          datos: () =>
-              _EquipoForm(equipo: equipo, categorias: categorias.items),
-        );
-
-    return Scaffold(
-      appBar: AppBar(title: Text(editando ? 'Editar equipo' : 'Nuevo equipo')),
-      body: !editando
-          ? formulario(null)
-          : CargaView(
-              estado: equipos.estadoCarga,
-              error: equipos.error,
-              onReintentar: equipos.cargar,
-              datos: () {
-                final equipo = equipos.porId(id);
-                return equipo == null
-                    ? const EstadoView.error(
-                        title: 'Equipo no encontrado',
-                        message: 'Puede que haya sido eliminado.',
-                        actionLabel: null,
-                      )
-                    : formulario(equipo);
-              },
-            ),
-    );
-  }
+  State<EquipoFormPage> createState() => _EquipoFormPageState();
 }
 
-/// Se construye con los datos ya cargados, para que los controladores
-/// nazcan con los valores del equipo.
-class _EquipoForm extends StatefulWidget {
-  const _EquipoForm({required this.equipo, required this.categorias});
-
-  final Equipo? equipo;
-  final List<Categoria> categorias;
+class _EquipoFormPageState extends State<EquipoFormPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _codigo = TextEditingController();
+  final _nombre = TextEditingController();
+  final _marca = TextEditingController();
+  final _ubicacion = TextEditingController();
+  int? _categoriaId;
+  bool _cargando = false; // pidiendo el equipo a editar
+  String? _errorCarga;
+  bool _noExiste = false;
+  bool _guardando = false;
 
   @override
-  State<_EquipoForm> createState() => _EquipoFormState();
-}
-
-class _EquipoFormState extends State<_EquipoForm> {
-  final _formKey = GlobalKey<FormState>();
-  late final _codigo = TextEditingController(text: _equipo?.codigo);
-  late final _nombre = TextEditingController(text: _equipo?.nombre);
-  late final _marca = TextEditingController(text: _equipo?.marca);
-  late final _ubicacion = TextEditingController(text: _equipo?.ubicacion);
-  late int? _categoriaId = _equipo?.categoria.id;
-
-  Equipo? get _equipo => widget.equipo;
+  void initState() {
+    super.initState();
+    if (widget.id != null) _cargarEquipo();
+  }
 
   @override
   void dispose() {
@@ -88,18 +48,111 @@ class _EquipoFormState extends State<_EquipoForm> {
     super.dispose();
   }
 
-  String? _requerido(String? v) =>
-      (v == null || v.trim().isEmpty) ? 'Este campo es obligatorio' : null;
+  Future<void> _cargarEquipo() async {
+    setState(() {
+      _cargando = true;
+      _errorCarga = null;
+    });
+    try {
+      final e = await context.read<EquiposProvider>().obtenerPorId(widget.id!);
+      if (!mounted) return;
+      setState(() {
+        _codigo.text = e.codigo;
+        _nombre.text = e.nombre;
+        _marca.text = e.marca ?? '';
+        _ubicacion.text = e.ubicacion ?? '';
+        _categoriaId = e.categoria.id;
+        _cargando = false;
+      });
+    } on AppException catch (ex) {
+      if (!mounted) return;
+      setState(() {
+        _cargando = false;
+        _noExiste = ex.statusCode == 404;
+        _errorCarga = ex.message;
+      });
+    }
+  }
 
-  void _guardar() {
+  String? Function(String?) _requerido(int max) => (v) {
+    if (v == null || v.trim().isEmpty) return 'Este campo es obligatorio';
+    if (v.trim().length > max) return 'Máximo $max caracteres';
+    return null;
+  };
+
+  String? Function(String?) _opcional(int max) =>
+      (v) => (v != null && v.trim().length > max)
+      ? 'Máximo $max caracteres'
+      : null;
+
+  Future<void> _guardar() async {
     if (!_formKey.currentState!.validate()) return;
-    showAppSnackBar(context, 'Equipo guardado (demo)');
-    context.pop();
+    setState(() => _guardando = true);
+    final equipos = context.read<EquiposProvider>();
+    try {
+      if (widget.id == null) {
+        await equipos.crear(
+          codigo: _codigo.text,
+          nombre: _nombre.text,
+          marca: _marca.text,
+          ubicacion: _ubicacion.text,
+          categoriaId: _categoriaId!,
+        );
+      } else {
+        await equipos.actualizar(
+          widget.id!,
+          codigo: _codigo.text,
+          nombre: _nombre.text,
+          marca: _marca.text,
+          ubicacion: _ubicacion.text,
+          categoriaId: _categoriaId!,
+        );
+      }
+      if (!mounted) return;
+      showAppSnackBar(context, 'Equipo guardado');
+      context.pop();
+    } on AppException catch (e) {
+      if (!mounted) return;
+      // Por ejemplo un 409: ya existe un equipo con ese código. La persona
+      // sigue en el formulario, con lo que escribió, y puede corregirlo.
+      setState(() => _guardando = false);
+      showAppSnackBar(context, e.message);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Form(
+    final editando = widget.id != null;
+    final titulo = editando ? 'Editar equipo' : 'Nuevo equipo';
+
+    if (_cargando) {
+      return Scaffold(
+        appBar: AppBar(title: Text(titulo)),
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+    if (_noExiste) {
+      return Scaffold(
+        appBar: AppBar(title: Text(titulo)),
+        body: EstadoView(
+          icon: Icons.search_off,
+          title: 'Equipo no encontrado',
+          message: 'Puede que haya sido eliminado.',
+        ),
+      );
+    }
+    if (_errorCarga != null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(titulo)),
+        body: EstadoView.error(message: _errorCarga!, onAction: _cargarEquipo,)
+      );
+    }
+
+    final categorias = context.watch<CategoriasProvider>().items;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(editando ? 'Editar equipo' : 'Nuevo equipo')),
+      body: Form(
       key: _formKey,
       child: ListView(
         padding: const EdgeInsets.all(Spacing.lg),
@@ -110,22 +163,22 @@ class _EquipoFormState extends State<_EquipoForm> {
               AppTextField(
                 label: 'Código',
                 controller: _codigo,
-                validator: _requerido,
+                validator: _requerido(30),
                 textInputAction: TextInputAction.next,
               ),
               AppTextField(
                 label: 'Nombre del equipo',
                 controller: _nombre,
-                validator: _requerido,
+                validator: _requerido(120),
                 textInputAction: TextInputAction.next,
               ),
-              AppTextField(label: 'Marca', controller: _marca),
-              AppTextField(label: 'Ubicación', controller: _ubicacion),
+              AppTextField(label: 'Marca', controller: _marca, validator: _opcional(80),),
+              AppTextField(label: 'Ubicación', controller: _ubicacion, validator: _opcional(120),),
               DropdownButtonFormField<int>(
-                initialValue: _categoriaId,
+                initialValue: categorias.any((c) => c.id == _categoriaId) ? _categoriaId : null,
                 decoration: const InputDecoration(labelText: 'Categoría'),
                 items: [
-                  for (final c in widget.categorias)
+                  for (final c in categorias)
                     DropdownMenuItem(value: c.id, child: Text(c.nombre)),
                 ],
                 validator: (v) => v == null ? 'Selecciona una categoría' : null,
@@ -134,12 +187,16 @@ class _EquipoFormState extends State<_EquipoForm> {
               const SizedBox(height: Spacing.sm),
               SizedBox(
                 width: double.infinity,
-                child: AppButton(label: 'Guardar', onPressed: _guardar),
+                child: AppButton(
+                  label: _guardando ? 'Guardando..' : 'Guardar', 
+                  onPressed: _guardando ? null : _guardar,
+                ),
               ),
             ],
           ),
         ],
       ),
+    )
     );
   }
 }

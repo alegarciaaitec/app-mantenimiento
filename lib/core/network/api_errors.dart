@@ -1,4 +1,4 @@
-import 'package:app_mantenimiento/core/errors/app_exception.dart';
+import 'package:app_mantenimiento/core/errors/errors.dart';
 import 'package:dio/dio.dart';
 
 Future<T> llamarApi<T>(Future<T> Function() llamada) async {

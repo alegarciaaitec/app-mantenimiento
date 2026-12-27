@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/spacing.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
 
 /// Organismo "Skeleton": marcador de posición mientras carga una lista.
 /// Es estático a propósito; la animación queda como mejora.

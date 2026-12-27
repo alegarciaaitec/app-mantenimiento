@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/spacing.dart';
-import '../../data/models/equipo.dart';
-import '../atoms/status_badge.dart';
+import 'package:app_mantenimiento/core/theme/theme.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
 
 /// Organismo "Tarjeta de equipo" de Figma.
 class EquipoCard extends StatelessWidget {

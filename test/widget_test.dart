@@ -1,8 +1,8 @@
 import 'package:app_mantenimiento/app.dart';
-import 'package:app_mantenimiento/data/models/enums.dart';
-import 'package:app_mantenimiento/ui/atoms/status_badge.dart';
-import 'package:app_mantenimiento/ui/organisms/equipo_card.dart';
-import 'package:app_mantenimiento/ui/pages/galeria_page.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/ui/atoms/atoms.dart';
+import 'package:app_mantenimiento/ui/organisms/organisms.dart';
+import 'package:app_mantenimiento/ui/pages/pages.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

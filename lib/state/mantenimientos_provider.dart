@@ -1,6 +1,5 @@
-import 'package:app_mantenimiento/data/models/enums.dart';
-import 'package:app_mantenimiento/data/models/mantenimiento.dart';
-import 'package:app_mantenimiento/data/repositories/mantenimientos_repository.dart';
+import 'package:app_mantenimiento/data/models/models.dart';
+import 'package:app_mantenimiento/data/repositories/repositories.dart';
 import 'package:app_mantenimiento/state/carga_notifier.dart';
 
 class MantenimientosProvider extends CargaNotifier<Mantenimiento> {

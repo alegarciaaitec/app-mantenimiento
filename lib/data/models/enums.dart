@@ -32,6 +32,9 @@ enum TipoMantenimiento {
   const TipoMantenimiento(this.api, this.label);
   final String api;
   final String label;
+
+  static TipoMantenimiento desdeApi(String valor) =>
+      values.firstWhere((t) => t.api == valor);
 }
 
 enum EstadoMantenimiento {
@@ -41,4 +44,7 @@ enum EstadoMantenimiento {
   const EstadoMantenimiento(this.api, this.label);
   final String api;
   final String label;
+
+  static EstadoMantenimiento desdeApi(String valor) =>
+      values.firstWhere((e) => e.api == valor);
 }

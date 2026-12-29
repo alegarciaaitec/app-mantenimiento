@@ -128,6 +128,8 @@ class MockEquiposRepository implements EquiposRepository {
   final List<Equipo> _datos = [...equiposMock];
   int _siguienteId = 100;
 
+  final List<Mantenimiento> mantenimientos = [...mantenimientosMock];
+
   @override
   Future<Pagina<Equipo>> listar({
     int page = 1,
@@ -156,7 +158,7 @@ class MockEquiposRepository implements EquiposRepository {
       });
 
   @override
-  Future<Equipo> obtener(int id) => simularRed(_demo, () => _buscar(id));
+  Future<Equipo> obtener(int id) => simularRed(_demo, () => buscar(id));
 
   @override
   Future<Equipo> crear({
@@ -191,7 +193,7 @@ class MockEquiposRepository implements EquiposRepository {
     required int categoriaId,
   }) =>
       simularRed(_demo, () {
-        final actual = _buscar(id);
+        final actual = buscar(id);
         _validarUnico(codigo, ignorarId: id);
         final e = Equipo(
           id: id,
@@ -208,7 +210,7 @@ class MockEquiposRepository implements EquiposRepository {
 
   @override
   Future<void> eliminar(int id) => simularRed(_demo, () {
-        final e = _buscar(id);
+        final e = buscar(id);
         // Igual que la API: un equipo con mantenimientos no se borra (409).
         if (mantenimientosMock.any((m) => m.equipo.id == id)) {
           throw const AppException(
@@ -220,11 +222,24 @@ class MockEquiposRepository implements EquiposRepository {
         _datos.remove(e);
       });
 
-  Equipo _buscar(int id) => _datos.firstWhere(
+  Equipo buscar(int id) => _datos.firstWhere(
         (e) => e.id == id,
         orElse: () =>
             throw AppException('El equipo $id no existe', statusCode: 404),
       );
+
+  void cambiarEstado(int id, EstadoEquipo estado) {
+    final e = buscar(id);
+    _datos[_datos.indexOf(e)] = Equipo(
+      id: e.id,
+      codigo: e.codigo,
+      nombre: e.nombre,
+      marca: e.marca,
+      ubicacion: e.ubicacion,
+      estado: estado,
+      categoria: e.categoria,
+    );
+  }
 
   void _validarUnico(String codigo, {int? ignorarId}) {
     final repetido = _datos.any(

@@ -47,6 +47,13 @@ GoRouter createRouter(AuthProvider auth) {
                     ),
                     routes: [
                       GoRoute(
+                        path: 'mantenimiento',
+                        parentNavigatorKey: rootKey,
+                        builder: (_, s) => AbrirMantenimientoPage(
+                          equipoId: int.tryParse(s.pathParameters['id']!),
+                        ),
+                      ),
+                      GoRoute(
                         path: 'editar',
                         parentNavigatorKey: rootKey,
                         builder: (_, s) => EquipoFormPage(
@@ -83,6 +90,15 @@ GoRouter createRouter(AuthProvider auth) {
             GoRoute(
               path: '/mantenimientos',
               builder: (_, _) => const MantenimientosPage(),
+              routes: [
+                GoRoute(
+                  path: ':id/cerrar',
+                  parentNavigatorKey: rootKey,
+                  builder: (_, s) => CerrarMantenimientoPage(
+                    id: int.tryParse(s.pathParameters['id']!),
+                  ),
+                ),
+              ]
             ),
           ]),
           StatefulShellBranch(routes: [

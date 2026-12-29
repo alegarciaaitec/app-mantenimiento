@@ -11,7 +11,8 @@ class AppTextField extends StatelessWidget {
     this.obscure = false,
     this.keyboardType,
     this.textInputAction,
-    this.onChanged,
+    this.onChanged, 
+    this.maxLines = 1,
   });
 
   final String label;
@@ -19,6 +20,7 @@ class AppTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final String? helper;
   final bool obscure;
+  final int maxLines;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onChanged;
@@ -29,6 +31,7 @@ class AppTextField extends StatelessWidget {
       controller: controller,
       validator: validator,
       obscureText: obscure,
+      maxLines: maxLines,
       keyboardType: keyboardType,
       textInputAction: textInputAction,
       onChanged: onChanged,

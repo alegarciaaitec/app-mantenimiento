@@ -30,7 +30,12 @@ class AppProviders extends StatelessWidget {
                 : MockEquiposRepository(c.read<DemoSettings>()),
           ),
           Provider<MantenimientosRepository>(
-            create: (c) => MockMantenimientosRepository(c.read<DemoSettings>()),
+            create: (c) => ApiConfig.usarApi
+                ? ApiMantenimientosRepository(c.read<Dio>())
+                : MockMantenimientosRepository(
+                    c.read<DemoSettings>(),
+                    c.read<EquiposRepository>() as MockEquiposRepository
+                  ),
           ),
           Provider<CategoriasRepository>(
             create: (c) => ApiConfig.usarApi

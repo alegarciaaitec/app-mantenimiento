@@ -9,3 +9,5 @@ export 'mantenimientos_page.dart';
 export 'perfil_page.dart';
 export 'splash_page.dart';
 export 'registro_page.dart';
+export 'abrir_mantenimiento_page.dart';
+export 'cerrar_mantenimiento_page.dart';

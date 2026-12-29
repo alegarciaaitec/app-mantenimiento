@@ -1,7 +1,6 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-
-import 'package:app_mantenimiento/core/theme/theme.dart';
 import 'package:app_mantenimiento/data/models/models.dart';
 import 'package:app_mantenimiento/state/state.dart';
 import 'package:app_mantenimiento/ui/organisms/organisms.dart';
@@ -13,7 +12,7 @@ class MantenimientosPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mantenimientos = context.watch<MantenimientosProvider>();
-    final lista = mantenimientos.filtrados;
+
     return ListaTemplate(
       title: 'Mantenimientos',
       top: SizedBox(
@@ -37,18 +36,20 @@ class MantenimientosPage extends StatelessWidget {
         estado: mantenimientos.estadoCarga,
         error: mantenimientos.error,
         onReintentar: mantenimientos.cargar,
-        datos: () => lista.isEmpty
+        datos: () => mantenimientos.items.isEmpty
             ? const EstadoView.vacio(
                 title: 'Sin mantenimientos',
                 message: 'No hay mantenimientos en este estado.',
               )
-            : ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
-                itemCount: lista.length,
-                separatorBuilder: (_, _) => const SizedBox(height: Spacing.sm),
-                itemBuilder: (context, i) =>
-                    MantenimientoCard(mantenimiento: lista[i]),
+            : ListaPaginada(
+              provider: mantenimientos,
+              itemBuilder: (context, m) => MantenimientoCard(
+                mantenimiento: m,
+                onTap: m.estado == EstadoMantenimiento.abierto ?
+                       () => context.push('/mantenimientos/${m.id}/cerrar') :
+                       null
               ),
+            ),
       ),
     );
   }

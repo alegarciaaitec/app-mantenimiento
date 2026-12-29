@@ -41,9 +41,9 @@ const equiposMock = [
 ];
 
 final mantenimientosMock = [
-  Mantenimiento(id: 1, equipo: equiposMock[1], tipo: TipoMantenimiento.correctivo, descripcion: 'Falla en el arranque; cambio de batería y revisión del alternador.', estado: EstadoMantenimiento.abierto, fechaInicio: DateTime(2026, 11, 3)),
-  Mantenimiento(id: 2, equipo: equiposMock[4], tipo: TipoMantenimiento.preventivo, descripcion: 'Lubricación y revisión de mangueras.', estado: EstadoMantenimiento.abierto, fechaInicio: DateTime(2026, 11, 5)),
-  Mantenimiento(id: 3, equipo: equiposMock[7], tipo: TipoMantenimiento.correctivo, descripcion: 'Fuga de refrigerante; recarga y sellado.', estado: EstadoMantenimiento.abierto, costo: 380, fechaInicio: DateTime(2026, 11, 4)),
-  Mantenimiento(id: 4, equipo: equiposMock[0], tipo: TipoMantenimiento.preventivo, descripcion: 'Cambio de filtros y revisión de presión.', estado: EstadoMantenimiento.cerrado, costo: 120, fechaInicio: DateTime(2026, 10, 20), fechaCierre: DateTime(2026, 10, 21)),
-  Mantenimiento(id: 5, equipo: equiposMock[2], tipo: TipoMantenimiento.preventivo, descripcion: 'Inspección de sellos y cambio de aceite.', estado: EstadoMantenimiento.cerrado, costo: 90, fechaInicio: DateTime(2026, 10, 10), fechaCierre: DateTime(2026, 10, 10)),
+  Mantenimiento(id: 1, equipo: EquipoResumen.de(equiposMock[1]), tipo: TipoMantenimiento.correctivo, descripcion: 'Falla en el arranque; cambio de batería y revisión del alternador.', estado: EstadoMantenimiento.abierto, fechaInicio: DateTime(2026, 11, 3)),
+  Mantenimiento(id: 2, equipo: EquipoResumen.de(equiposMock[4]), tipo: TipoMantenimiento.preventivo, descripcion: 'Lubricación y revisión de mangueras.', estado: EstadoMantenimiento.abierto, fechaInicio: DateTime(2026, 11, 5)),
+  Mantenimiento(id: 3, equipo: EquipoResumen.de(equiposMock[7]), tipo: TipoMantenimiento.correctivo, descripcion: 'Fuga de refrigerante; recarga y sellado.', estado: EstadoMantenimiento.abierto, costo: 380, fechaInicio: DateTime(2026, 11, 4)),
+  Mantenimiento(id: 4, equipo: EquipoResumen.de(equiposMock[0]), tipo: TipoMantenimiento.preventivo, descripcion: 'Cambio de filtros y revisión de presión.', estado: EstadoMantenimiento.cerrado, costo: 120, fechaInicio: DateTime(2026, 10, 20), fechaCierre: DateTime(2026, 10, 21)),
+  Mantenimiento(id: 5, equipo: EquipoResumen.de(equiposMock[2]), tipo: TipoMantenimiento.preventivo, descripcion: 'Inspección de sellos y cambio de aceite.', estado: EstadoMantenimiento.cerrado, costo: 90, fechaInicio: DateTime(2026, 10, 10), fechaCierre: DateTime(2026, 10, 10)),
 ];

@@ -20,7 +20,7 @@ class EquipoDetallePage extends StatefulWidget {
 }
 
 class _EquipoDetallePageState extends State<EquipoDetallePage> {
-  late Future<Equipo> _futuro;
+  late Future<(Equipo, List<Mantenimiento>)> _futuro;
 
   @override
   void initState() {
@@ -30,15 +30,20 @@ class _EquipoDetallePageState extends State<EquipoDetallePage> {
 
   void _cargar() {
     final id = widget.id;
+    final equipos = context.read<EquiposProvider>();
+    final mantenimientos = context.read<MantenimientosProvider>();
     _futuro = id == null
         ? Future.error(
             const AppException('El equipo no existe', statusCode: 404),
           )
-        : context.read<EquiposProvider>().obtenerPorId(id);
+        : () async {
+            final equipo = await equipos.obtenerPorId(id);
+            return (equipo, await mantenimientos.historial(id));
+          }();
   }
 
-  Future<void> _editar(Equipo e) async {
-    await context.push('/equipos/${e.id}/editar');
+  Future<void> _ir(String ruta) async {
+    await context.push(ruta);
     // Al volver del formulario se vuelve a pedir el equipo (pudo cambiar).
     if (mounted) setState(_cargar);
   }
@@ -64,7 +69,7 @@ class _EquipoDetallePageState extends State<EquipoDetallePage> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Equipo>(
+    return FutureBuilder<(Equipo, List<Mantenimiento>)>(
       future: _futuro,
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) {
@@ -92,15 +97,19 @@ class _EquipoDetallePageState extends State<EquipoDetallePage> {
                   ),
           );
         }
-        return _contenido(context, snap.data!);
+        final (equipo, historial) = snap.data!;
+        return _contenido(context, equipo, historial);
       },
     );
   }
 
-  Widget _contenido(BuildContext context, Equipo equipo) {
+  Widget _contenido(
+    BuildContext context, 
+    Equipo equipo,
+    List<Mantenimiento> historial
+  ) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final delEquipo = context.watch<MantenimientosProvider>().delEquipo(equipo.id);
     final esAdmin = context.select<AuthProvider, bool>((a) => a.esAdmin);
 
     Widget dato(String etiqueta, String? valor) => Row(
@@ -127,14 +136,14 @@ class _EquipoDetallePageState extends State<EquipoDetallePage> {
             IconButton(
               tooltip: 'Editar',
               icon: const Icon(Icons.edit),
-              onPressed: () => _editar(equipo),
+              onPressed: () => _ir('/equipos/${equipo.id}/editar'),
             ),
             IconButton(
               tooltip: 'Eliminar',
-              onPressed: () => _eliminar(equipo), 
-              icon: Icon(Icons.delete_outline)
+              onPressed: () => _eliminar(equipo),
+              icon: Icon(Icons.delete_outline),
             ),
-          ]
+          ],
         ],
       ),
       body: ListView(
@@ -165,29 +174,39 @@ class _EquipoDetallePageState extends State<EquipoDetallePage> {
           const SizedBox(height: Spacing.xl),
           Text('Mantenimientos', style: theme.textTheme.titleLarge),
           const SizedBox(height: Spacing.md),
-          if (delEquipo.isEmpty)
+          if (historial.isEmpty)
             Text(
               'Éste equipo aún no tiene mantenimientos.',
-              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: cs.onSurfaceVariant,
+              ),
             )
           else
             Column(
               spacing: Spacing.sm,
               children: [
-                for (final m in delEquipo) MantenimientoCard(mantenimiento: m)
+                for (final m in historial) 
+                  MantenimientoCard(
+                    mantenimiento: m,
+                    onTap: m.estado == EstadoMantenimiento.abierto ?
+                           () => _ir('/matenimientos/${m.id}/cerrar') :
+                           null,
+                  ),
               ],
             ),
           const SizedBox(height: Spacing.xl),
-          AppButton(
-            label: 'Abrir mantenimiento',
-            icon: Icons.build,
-            style: AppButtonStyle.tonal,
-            onPressed: () => showAppSnackBar(
-              context,
-              'Mantenimiento abierto (demo)',
-              actionLabel: 'Deshacer',
+          if (equipo.estado == EstadoEquipo.operativo)
+            AppButton(
+              label: 'Abrir mantenimiento',
+              icon: Icons.build,
+              style: AppButtonStyle.tonal,
+              onPressed: () => _ir('/equipos/${equipo.id}/mantenimiento'),
+            )
+          else
+            Text(
+              'Para abrir otro, primero cierrar el mantenimiento abierto',
+              style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)
             ),
-          ),
         ],
       ),
     );

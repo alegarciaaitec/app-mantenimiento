@@ -34,10 +34,11 @@ class CategoriasPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final categorias = context.watch<CategoriasProvider>();
+    final esAdmin = context.select<AuthProvider, bool>((a) => a.esAdmin);
 
     return ListaTemplate(
       title: 'Categorías',
-      fab: FloatingActionButton.extended(
+      fab: !esAdmin ? null : FloatingActionButton.extended(
         heroTag: 'fab-categorias',
         onPressed: () => context.push('/categorias/nueva'),
         icon: const Icon(Icons.add),

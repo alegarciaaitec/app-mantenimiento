@@ -1,3 +1,5 @@
+import 'package:app_mantenimiento/core/router/router.dart';
+import 'package:app_mantenimiento/state/state.dart';
 import 'package:app_mantenimiento/ui/pages/pages.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
@@ -6,13 +8,21 @@ import 'package:app_mantenimiento/ui/templates/templates.dart';
 
 /// Rutas de la app. Las pantallas de detalle y formulario usan el navegador
 /// raíz (`parentNavigatorKey`) para tapar la barra de navegación inferior.
-GoRouter createRouter() {
+GoRouter createRouter(AuthProvider auth) {
   final rootKey = GlobalKey<NavigatorState>();
   return GoRouter(
     navigatorKey: rootKey,
-    initialLocation: '/login',
+    initialLocation: '/splash',
+    refreshListenable: auth,
+    redirect: (_, state) => redirigir(
+      estado: auth.estado, 
+      esAdmin: auth.esAdmin, 
+      ruta: state.uri.path
+    ),
     routes: [
+      GoRoute(path: '/splash', builder: (_, _) => const SplashPage()),
       GoRoute(path: '/login', builder: (_, _) => const LoginPage()),
+      GoRoute(path: '/registro', builder: (_, _) => const RegistroPage()),
       GoRoute(path: '/galeria', builder: (_, _) => const GaleriaPage()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),

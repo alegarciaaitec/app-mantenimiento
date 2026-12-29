@@ -101,6 +101,7 @@ class _EquipoDetallePageState extends State<EquipoDetallePage> {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final delEquipo = context.watch<MantenimientosProvider>().delEquipo(equipo.id);
+    final esAdmin = context.select<AuthProvider, bool>((a) => a.esAdmin);
 
     Widget dato(String etiqueta, String? valor) => Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,16 +123,18 @@ class _EquipoDetallePageState extends State<EquipoDetallePage> {
       appBar: AppBar(
         title: const Text('Detalle del equipo'),
         actions: [
-          IconButton(
-            tooltip: 'Editar',
-            icon: const Icon(Icons.edit),
-            onPressed: () => _editar(equipo),
-          ),
-          IconButton(
-            tooltip: 'Eliminar',
-            onPressed: () => _eliminar(equipo), 
-            icon: Icon(Icons.delete_outline)
-          ),
+          if (esAdmin) ...[
+            IconButton(
+              tooltip: 'Editar',
+              icon: const Icon(Icons.edit),
+              onPressed: () => _editar(equipo),
+            ),
+            IconButton(
+              tooltip: 'Eliminar',
+              onPressed: () => _eliminar(equipo), 
+              icon: Icon(Icons.delete_outline)
+            ),
+          ]
         ],
       ),
       body: ListView(

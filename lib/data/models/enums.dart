@@ -9,7 +9,20 @@ enum EstadoEquipo {
   final String api;
   final String label;
 
-  static EstadoEquipo desdeApi(String valor) => values.firstWhere((e) => e.api == valor);
+  static EstadoEquipo desdeApi(String valor) =>
+      values.firstWhere((e) => e.api == valor);
+}
+
+enum Rol {
+  admin('ADMIN', 'ADMIN'),
+  tecnico('TECNICO', 'TECNICO');
+
+  const Rol(this.api, this.label);
+  final String api;
+  final String label;
+
+  static Rol desdeApi(String valor) =>
+      values.firstWhere((r) => r.api == valor, orElse: () => tecnico);
 }
 
 enum TipoMantenimiento {

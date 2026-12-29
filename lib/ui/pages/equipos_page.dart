@@ -41,6 +41,7 @@ class _EquiposPageState extends State<EquiposPage> {
   Widget build(BuildContext context) {
     final equipos = context.watch<EquiposProvider>();
     final lista = equipos.items;
+    final esAdmin = context.select<AuthProvider, bool>((a) => a.esAdmin);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted &&
@@ -71,7 +72,7 @@ class _EquiposPageState extends State<EquiposPage> {
           ),
         ],
       ),
-      fab: FloatingActionButton.extended(
+      fab: !esAdmin ? null : FloatingActionButton.extended(
         heroTag: 'fab-equipos',
         onPressed: () => context.push('/equipos/nuevo'),
         icon: const Icon(Icons.add),

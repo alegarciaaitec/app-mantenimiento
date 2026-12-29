@@ -7,3 +7,5 @@ export 'galeria_page.dart';
 export 'login_page.dart';
 export 'mantenimientos_page.dart';
 export 'perfil_page.dart';
+export 'splash_page.dart';
+export 'registro_page.dart';

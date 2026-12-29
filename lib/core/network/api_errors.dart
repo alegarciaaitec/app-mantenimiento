@@ -44,6 +44,7 @@ AppException _desdeRespuesta(Response<dynamic>? r) {
     403 => 'No tienes permiso para hacer esto.',
     404 => texto ?? 'No encontramos lo que buscabas.',
     409 => texto ?? 'La operación entra en conflicto con otros datos.',
+    429 => 'Demasiados intentos. Espera un minuto y vuelve a probar',
     final c? when c >= 500 =>
       'El servidor tuvo un problema. Inténtalo más tarde.',
     _ => 'Ocurrió un error inesperado.',

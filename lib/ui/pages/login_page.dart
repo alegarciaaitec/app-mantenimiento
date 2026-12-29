@@ -1,8 +1,11 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:app_mantenimiento/core/network/network.dart';
+import 'package:app_mantenimiento/state/state.dart';
+import 'package:app_mantenimiento/ui/molecules/molecules.dart';
 import 'package:go_router/go_router.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:app_mantenimiento/core/theme/theme.dart';
 import 'package:app_mantenimiento/ui/atoms/atoms.dart';
+import 'package:provider/provider.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -17,22 +20,37 @@ class _LoginPageState extends State<LoginPage> {
   final _password = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _avisar());
+  }
+
+  @override
   void dispose() {
     _email.dispose();
     _password.dispose();
     super.dispose();
   }
 
-  void _entrar() {
-    // Prototipo: cualquier credencial válida entra. La autenticación real
-    // contra la API llega en la clase 7.
-    if (_formKey.currentState!.validate()) context.go('/equipos');
+  void _avisar() {
+    if (!mounted) return;
+    final error = context.read<AuthProvider>().error;
+    if (error != null) showAppSnackBar(context, error);
+  }
+
+  Future<void> _entrar() async {
+    if (!_formKey.currentState!.validate()) return;
+    final entro = await context
+    .read<AuthProvider>()
+    .iniciarSesion(_email.text, _password.text);
+    if (!entro) _avisar();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final ocupado = context.select<AuthProvider, bool>((a) => a.ocupado);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -55,8 +73,9 @@ class _LoginPageState extends State<LoginPage> {
                     Text(
                       'Inicia sesión para continuar',
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyLarge
-                          ?.copyWith(color: cs.onSurfaceVariant),
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: cs.onSurfaceVariant,
+                      ),
                     ),
                     const SizedBox(height: Spacing.sm),
                     AppTextField(
@@ -77,7 +96,22 @@ class _LoginPageState extends State<LoginPage> {
                           : null,
                     ),
                     const SizedBox(height: Spacing.sm),
-                    AppButton(label: 'Iniciar sesión', onPressed: _entrar),
+                    AppButton(
+                      label: ocupado ? 'Esperando...' : 'Iniciar sesión', 
+                      onPressed: ocupado ? null : _entrar,
+                    ),
+                    AppButton(
+                      label: 'Crear cuenta',
+                      style: AppButtonStyle.text, 
+                      onPressed: ocupado ? null : () => context.push('/registro'),
+                    ),
+                    if (!ApiConfig.usarApi)
+                      Text(
+                        'Modo demo: admin@aitec.edu.ec o '
+                        'tecnico@aitec.edu.ec, clave 123456',
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                      ),
                   ],
                 ),
               ),

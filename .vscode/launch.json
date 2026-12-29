@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "app_mantenimiento (Render)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--web-port=9090",
+        "--dart-define=API_BASE_URL=https://api-mantenimiento-4dpw.onrender.com"
+      ]
+    }
+  ]
+}

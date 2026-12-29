@@ -3,7 +3,6 @@ import 'package:app_mantenimiento/core/network/network.dart';
 import 'package:app_mantenimiento/data/mock/mock.dart';
 import 'package:app_mantenimiento/data/models/models.dart';
 import 'package:app_mantenimiento/data/repositories/repositories.dart';
-import 'package:app_mantenimiento/data/repositories/simulated_network.dart';
 import 'package:dio/dio.dart';
 
 abstract class MantenimientosRepository {
